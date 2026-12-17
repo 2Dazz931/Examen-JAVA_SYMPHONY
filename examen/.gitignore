@@ -20,3 +20,14 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> IDE, OS & build ###
+/node_modules/
+/public/build/
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+###< IDE, OS & build ###

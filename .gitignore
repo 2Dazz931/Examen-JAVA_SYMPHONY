@@ -1,0 +1,32 @@
+# Dependencies & build artifacts
+/vendor/
+/examen/vendor/
+node_modules/
+/examen/node_modules/
+
+# Symfony cache, logs & runtime
+/examen/var/
+/examen/public/bundles/
+/examen/public/assets/
+/examen/public/build/
+/examen/assets/vendor/
+*.log
+
+# Environment local overrides (secrets)
+.env.local
+.env.*.local
+/examen/.env.local
+/examen/.env.local.php
+/examen/.env.*.local
+
+# Tests & coverage
+.phpunit.cache/
+/examen/.phpunit.cache/
+/examen/phpunit.xml
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
