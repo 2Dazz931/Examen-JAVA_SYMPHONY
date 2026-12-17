@@ -17,4 +17,20 @@ class StockRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Stock::class);
     }
+
+    /**
+     * @return Stock[]
+     */
+    public function findStockAndClient(): array
+    {
+        return $this->createQueryBuilder('s')
+            ->addSelect('m', 'r', 'c')
+            ->innerJoin('s.materiel', 'm')
+            ->leftJoin('m.reservations', 'r')
+            ->leftJoin('r.client', 'c')
+            ->orderBy('r.reference', 'ASC')
+            ->addOrderBy('s.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }
