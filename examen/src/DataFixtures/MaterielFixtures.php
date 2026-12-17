@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DataFixtures;
 
 use App\Entity\Materiel;
+use App\Enum\TypeMateriel;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -17,14 +18,15 @@ class MaterielFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $materiels = [
-            self::MATERIEL_CHAISE => 'Chaise',
-            self::MATERIEL_BACHE => 'Bâche',
-            self::MATERIEL_SONO => 'Sono',
+            self::MATERIEL_CHAISE => ['libelle' => 'Chaise', 'type' => TypeMateriel::CHAISE],
+            self::MATERIEL_BACHE => ['libelle' => 'Bâche', 'type' => TypeMateriel::BACHE],
+            self::MATERIEL_SONO => ['libelle' => 'Sono', 'type' => TypeMateriel::SONO],
         ];
 
-        foreach ($materiels as $reference => $libelle) {
+        foreach ($materiels as $reference => $data) {
             $materiel = (new Materiel())
-                ->setLibelle($libelle);
+                ->setLibelle($data['libelle'])
+                ->setType($data['type']);
 
             $manager->persist($materiel);
             $this->addReference($reference, $materiel);
