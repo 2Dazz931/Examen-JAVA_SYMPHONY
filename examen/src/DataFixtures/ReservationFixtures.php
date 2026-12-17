@@ -8,17 +8,22 @@ use App\Entity\Client;
 use App\Entity\Materiel;
 use App\Entity\Reservation;
 use App\Enum\StatutReservation;
+use App\Services\ReferenceService;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
 class ReservationFixtures extends Fixture implements DependentFixtureInterface
 {
+    public function __construct(
+        private readonly ReferenceService $referenceService,
+    ) {
+    }
+
     public function load(ObjectManager $manager): void
     {
         $reservations = [
             [
-                'reference' => 'SB-001',
                 'client' => ClientFixtures::CLIENT_AWA,
                 'materiel' => MaterielFixtures::MATERIEL_CHAISE,
                 'quantite' => 150,
@@ -27,7 +32,6 @@ class ReservationFixtures extends Fixture implements DependentFixtureInterface
                 'statut' => StatutReservation::EN_ATTENTE,
             ],
             [
-                'reference' => 'SB-002',
                 'client' => ClientFixtures::CLIENT_MODOU,
                 'materiel' => MaterielFixtures::MATERIEL_BACHE,
                 'quantite' => 2,
@@ -36,7 +40,6 @@ class ReservationFixtures extends Fixture implements DependentFixtureInterface
                 'statut' => StatutReservation::EN_ATTENTE,
             ],
             [
-                'reference' => 'SB-003',
                 'client' => ClientFixtures::CLIENT_FATOU,
                 'materiel' => MaterielFixtures::MATERIEL_SONO,
                 'quantite' => 1,
@@ -45,7 +48,6 @@ class ReservationFixtures extends Fixture implements DependentFixtureInterface
                 'statut' => StatutReservation::CONFIRMEE,
             ],
             [
-                'reference' => 'SB-004',
                 'client' => ClientFixtures::CLIENT_CHEIKH,
                 'materiel' => MaterielFixtures::MATERIEL_CHAISE,
                 'quantite' => 80,
@@ -54,7 +56,6 @@ class ReservationFixtures extends Fixture implements DependentFixtureInterface
                 'statut' => StatutReservation::CONFIRMEE,
             ],
             [
-                'reference' => 'SB-005',
                 'client' => ClientFixtures::CLIENT_KHADY,
                 'materiel' => MaterielFixtures::MATERIEL_CHAISE,
                 'quantite' => 40,
@@ -66,7 +67,7 @@ class ReservationFixtures extends Fixture implements DependentFixtureInterface
 
         foreach ($reservations as $data) {
             $reservation = (new Reservation())
-                ->setReference($data['reference'])
+                ->setReference($this->referenceService->generate())
                 ->setClient($this->getReference($data['client'], Client::class))
                 ->setMateriel($this->getReference($data['materiel'], Materiel::class))
                 ->setQuantite($data['quantite'])
