@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Entity\Trait\TimestampableTrait;
+use App\Enum\TypeMateriel;
 use App\Repository\MaterielRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: MaterielRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Materiel
 {
+    use TimestampableTrait;
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -19,6 +23,12 @@ class Materiel
 
     #[ORM\Column(length: 100, unique: true)]
     private ?string $libelle = null;
+
+    #[ORM\Column(length: 30, enumType: TypeMateriel::class)]
+    private ?TypeMateriel $type = null;
+
+    #[ORM\OneToOne(mappedBy: 'materiel', cascade: ['persist', 'remove'])]
+    private ?Stock $stock = null;
 
     /**
      * @var Collection<int, Reservation>
@@ -44,6 +54,34 @@ class Materiel
     public function setLibelle(string $libelle): static
     {
         $this->libelle = $libelle;
+
+        return $this;
+    }
+
+    public function getType(): ?TypeMateriel
+    {
+        return $this->type;
+    }
+
+    public function setType(TypeMateriel $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getStock(): ?Stock
+    {
+        return $this->stock;
+    }
+
+    public function setStock(?Stock $stock): static
+    {
+        if ($stock !== null && $stock->getMateriel() !== $this) {
+            $stock->setMateriel($this);
+        }
+
+        $this->stock = $stock;
 
         return $this;
     }
